@@ -5,3 +5,8 @@ s4-*.png
 
 # Source map file (separate standalone)
 mr4p0dux-map.html
+
+# Open Design internal files
+*.artifact.json
+.od-skills/
+NVIDIA Corporation/
