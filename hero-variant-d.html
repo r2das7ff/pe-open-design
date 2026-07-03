@@ -1,0 +1,2429 @@
+﻿<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Промышленная Энергетика — Hero D</title>
+<style>
+/* ── FONTS ─────────────────────────────────────────────────── */
+@font-face { font-family:'DINPro'; src:url('mqkoo24v-DINPro.otf') format('opentype'); font-weight:400; font-style:normal; }
+@font-face { font-family:'DINPro'; src:url('mqkooa66-DINPro-Light.otf') format('opentype'); font-weight:300; font-style:normal; }
+@font-face { font-family:'DINPro'; src:url('mqkooagj-DINPro-Medium.otf') format('opentype'); font-weight:500; font-style:normal; }
+@font-face { font-family:'DINPro'; src:url('mqkoo2rj-DINPro-Bold.otf') format('opentype'); font-weight:700; font-style:normal; }
+@font-face { font-family:'DINPro'; src:url('mqkoo2fg-DINPro-Black.otf') format('opentype'); font-weight:900; font-style:normal; }
+@font-face { font-family:'DINProCond'; src:url('mqkoo3w7-DINPro-CondBlack.otf') format('opentype'); font-weight:900; font-style:normal; }
+@font-face { font-family:'DINProCond'; src:url('mqkoo4ml-DINPro-CondBold.otf') format('opentype'); font-weight:700; font-style:normal; }
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bg:    #E8ECF0;   /* светло-серый фон */
+  --bg2:   #DDE3EA;   /* чуть темнее — для поверхностей */
+  --dark:  #0F2A44;   /* Dark Blue — основной текст */
+  --blue:  #1E3D5C;   /* Blue — вторичный текст, структура */
+  --g1:    #6D8CA6;   /* Gray1 — акцент */
+  --g2:    #A9B7C6;   /* Gray2 — светлый акцент */
+  --white: #FFFFFF;
+  --ln:    #C8D0D8;   /* сетка на светлом фоне */
+  --ln2:   #A0B0BC;   /* рамки на светлом фоне */
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; font-family:'DINPro','Arial Narrow',Arial,sans-serif; background:var(--bg); color:var(--dark); overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+img { display:block; }
+
+/* Fine background grid — как в референсе */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(var(--ln) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+.nav {
+  position:fixed;
+  top:0; left:0; right:0;
+  height:64px;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  padding:0 28px 0 44px;
+  border-bottom:1px solid var(--ln2);
+  background:rgba(232,236,240,0.97);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.nav-brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-right:1px solid var(--ln2);
+  padding-right:24px;
+  margin-right:24px;
+}
+.nav-back {
+  font-family:'DINPro',monospace;
+  font-size:15px;
+  color:var(--g1);
+  line-height:1;
+  cursor:pointer;
+  transition:color .15s;
+}
+.nav-back:hover { color:var(--dark); }
+.nav-tag {
+  font-family:'DINPro',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--g1);
+  text-transform:uppercase;
+}
+.nav-logo {
+  padding-right:24px;
+  margin-right:4px;
+}
+.nav-logo img { height:34px; width:auto; }
+.nav-links {
+  display:flex;
+  list-style:none;
+  gap:0;
+}
+.nav-links a {
+  display:block;
+  height:64px;
+  line-height:64px;
+  padding:0 20px;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--blue);
+  border-left:1px solid var(--ln);
+  position:relative;
+  transition:color .15s, background .15s;
+}
+.nav-links a::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+  background:var(--g1);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .2s ease;
+}
+.nav-links a:hover {
+  color:var(--dark);
+  background:var(--bg2);
+}
+.nav-links a:hover::after { transform:scaleX(1); }
+/* Live clock in nav — matches reference's top-right data */
+.nav-meta {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left:auto;
+  font-family:'DINPro',monospace;
+  font-size:9px;
+  letter-spacing:.14em;
+  color:var(--g1);
+  opacity:.55;
+  border-left:1px solid var(--ln2);
+  padding-left:20px;
+}
+.nav-cta-btn {
+  margin-left:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 20px;
+  background:var(--blue);
+  border:1px solid var(--g1);
+  font-family:'DINPro',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--white);
+  cursor:pointer;
+  transition:all .15s;
+}
+.nav-cta-btn:hover { background:var(--g1); color:var(--bg); }
+.arrow-icon { font-size:13px; }
+
+/* ── LEFT STRIP ─────────────────────────────────────────────── */
+.strip {
+  position:fixed;
+  left:0; top:64px; bottom:0;
+  width:44px;
+  border-right:1px solid var(--ln2);
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0 24px;
+  background:var(--bg);
+}
+.strip-yr {
+  font-family:'DINPro',monospace;
+  font-size:9px;
+  letter-spacing:.2em;
+  color:var(--g1);
+  writing-mode:vertical-rl;
+  text-transform:uppercase;
+  user-select:none;
+}
+.strip-pulse {
+  width:4px; height:4px;
+  border-radius:50%;
+  background:var(--g1);
+  animation:blink 1.8s step-end infinite;
+}
+.strip-txt {
+  font-family:'DINPro',monospace;
+  font-size:8px;
+  letter-spacing:.2em;
+  color:var(--g1);
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  text-transform:uppercase;
+  opacity:.4;
+  user-select:none;
+}
+
+/* ── HERO LAYOUT ────────────────────────────────────────────── */
+.hero {
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  padding-top:64px;
+  padding-left:44px;
+  display:grid;
+  grid-template-columns:55% 45%;
+}
+
+/* ── LEFT CONTENT ───────────────────────────────────────────── */
+.left {
+  padding:60px 52px 60px 56px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+  min-height:calc(100vh - 64px);
+}
+
+/* "01" eyebrow row */
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:36px;
+  opacity:0;
+  animation:revealUp .6s .1s forwards;
+}
+.ey-num {
+  font-family:'DINPro',monospace;
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--g1);
+  border:1px solid var(--g1);
+  padding:3px 8px;
+  line-height:1;
+}
+.ey-label {
+  font-family:'DINPro',monospace;
+  font-size:9px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--g1);
+  opacity:.6;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.ey-label::before {
+  content:'';
+  width:28px; height:1px;
+  background:var(--g1);
+  flex-shrink:0;
+}
+
+/* Massive headline — matches reference's dominant typography */
+.h1 {
+  font-family:'DINProCond','DINPro',sans-serif;
+  font-weight:900;
+  font-size:clamp(60px, 7.5vw, 124px);
+  line-height:.86;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  color:var(--dark);
+  margin-bottom:24px;
+  position:relative;
+  opacity:0;
+  transform:translateY(18px);
+  animation:revealUp .8s cubic-bezier(.16,1,.3,1) .2s forwards;
+}
+.h1-l2 { color:var(--g1); }
+
+/* Tagline — mirrors "FUNCTIONAL. DIGITAL. UNAPOLOGETIC." */
+.tagline {
+  font-family:'DINPro',monospace;
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--g1);
+  margin-bottom:28px;
+  opacity:0;
+  animation:revealUp .6s .42s forwards;
+}
+.tagline .sep { color:var(--g1); margin:0 2px; }
+
+/* Rule with annotation */
+.rule {
+  width:100%;
+  height:1px;
+  background:var(--ln2);
+  margin-bottom:28px;
+  position:relative;
+  opacity:0;
+  animation:revealUp .5s .52s forwards;
+}
+.rule::after {
+  content:attr(data-label);
+  position:absolute;
+  right:0;
+  top:-9px;
+  font-family:'DINPro',monospace;
+  font-size:8px;
+  letter-spacing:.12em;
+  color:var(--g1);
+  background:var(--bg);
+  padding:0 8px;
+  opacity:.55;
+}
+
+/* Body text */
+.body {
+  font-size:14px;
+  font-weight:300;
+  line-height:1.72;
+  color:var(--blue);
+  max-width:440px;
+  margin-bottom:44px;
+  opacity:0;
+  animation:revealUp .6s .6s forwards;
+}
+
+/* CTAs — matches reference layout */
+.ctas {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:revealUp .6s .72s forwards;
+}
+.btn-fill {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 26px;
+  background:var(--blue);
+  color:var(--white);
+  font-family:'DINPro',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  border:1px solid var(--blue);
+  cursor:pointer;
+  transition:all .15s;
+}
+.btn-fill:hover { background:var(--dark); border-color:var(--dark); }
+.btn-fill .ic { font-size:1em; line-height:1; }
+
+.btn-ghost {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:14px 20px;
+  background:transparent;
+  color:var(--blue);
+  font-family:'DINPro',sans-serif;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  border:1px solid var(--g1);
+  cursor:pointer;
+  transition:all .15s;
+}
+.btn-ghost .bk { color:var(--g1); font-size:1em; line-height:1; }
+.btn-ghost:hover { background:var(--bg2); border-color:var(--blue); color:var(--dark); }
+
+/* Bottom data strip */
+.data-row {
+  position:absolute;
+  bottom:40px;
+  left:56px;
+  display:flex;
+  gap:0;
+  font-family:'DINPro',monospace;
+  font-size:8px;
+  letter-spacing:.15em;
+  color:var(--g1);
+  text-transform:uppercase;
+}
+.data-row span { padding-right:12px; border-right:1px solid var(--ln2); margin-right:12px; }
+.data-row span:last-child { border-right:none; margin-right:0; }
+
+/* ── RIGHT VISUAL ───────────────────────────────────────────── */
+.right {
+  position:relative;
+  min-height:calc(100vh - 64px);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Subtle deep-blue radial glow behind the sign */
+.right-glow {
+  position:absolute;
+  width:560px; height:560px;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse, rgba(109,140,166,.18), transparent 65%);
+  pointer-events:none;
+}
+
+/* Structural frame corners — matches reference's corner marks */
+.rf {
+  position:absolute;
+  inset:32px;
+  pointer-events:none;
+  z-index:3;
+}
+.c { position:absolute; width:14px; height:14px; border-color:var(--g1); border-style:solid; opacity:.4; }
+.c-tl { top:0; left:0; border-width:1px 0 0 1px; }
+.c-tr { top:0; right:0; border-width:1px 1px 0 0; }
+.c-bl { bottom:0; left:0; border-width:0 0 1px 1px; }
+.c-br { bottom:0; right:0; border-width:0 1px 1px 0; }
+
+/* Cross-hair lines through center */
+.cross-h {
+  position:absolute;
+  left:32px; right:32px;
+  top:50%;
+  height:1px;
+  background:var(--ln);
+  pointer-events:none;
+}
+.cross-v {
+  position:absolute;
+  top:32px; bottom:32px;
+  left:50%;
+  width:1px;
+  background:var(--ln);
+  pointer-events:none;
+}
+
+/* Pixel cloud — brand blues as the "color dust" like reference's purple/green */
+.pixel-cloud {
+  position:absolute;
+  inset:-40px;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* Main PE sign element */
+.pe-wrap {
+  position:relative;
+  z-index:2;
+  width:360px;
+  height:360px;
+}
+/* Main image */
+.pe-img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 0 24px rgba(30,61,92,.18));
+  animation:glitchMain 7s step-end infinite;
+  position:relative;
+  z-index:2;
+}
+/* Ghost layer 1 — cyan channel shift */
+.pe-g1 {
+  position:absolute;
+  inset:0;
+  background:url('mqknpbek-PE_sign_blue.png') center/contain no-repeat;
+  filter:hue-rotate(25deg) saturate(2) brightness(.8);
+  opacity:0;
+  mix-blend-mode:multiply;
+  animation:ghost1 7s step-end infinite;
+  z-index:1;
+}
+/* Ghost layer 2 — warm shift */
+.pe-g2 {
+  position:absolute;
+  inset:0;
+  background:url('mqknpbek-PE_sign_blue.png') center/contain no-repeat;
+  filter:hue-rotate(-20deg) saturate(1.5) brightness(.9);
+  opacity:0;
+  mix-blend-mode:multiply;
+  animation:ghost2 7s step-end infinite;
+  z-index:1;
+}
+
+/* ── HUD OVERLAYS ───────────────────────────────────────────── */
+.hud {
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  font-family:'DINPro',monospace;
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+/* "РЕНДЕР 01" — top center, matches reference */
+.hud-render {
+  top:44px;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--g1);
+  opacity:.65;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  white-space:nowrap;
+}
+.hud-render::before {
+  content:'';
+  width:4px; height:4px;
+  background:var(--g1);
+  animation:blink 1.5s step-end infinite;
+  flex-shrink:0;
+}
+/* Coordinate readouts — matches "X_38.1749 / Y_-86.7676" */
+.hud-coords {
+  bottom:56px;
+  right:32px;
+  text-align:right;
+  line-height:1.9;
+  color:var(--g1);
+  opacity:.7;
+}
+.hud-coords span { color:var(--g2); }
+/* Scene marker — matches "//SCN_01" */
+.hud-scene {
+  bottom:32px;
+  left:32px;
+  color:var(--g1);
+  opacity:.4;
+  font-size:10px;
+  border-top:1px solid var(--ln2);
+  padding-top:7px;
+}
+/* Top-right technical info */
+.hud-info {
+  top:44px;
+  right:32px;
+  color:var(--g1);
+  opacity:.5;
+  text-align:right;
+  line-height:1.8;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes revealUp {
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes blink {
+  0%,100% { opacity:1; }
+  50% { opacity:0; }
+}
+/* Main glitch — aggressive but sparse (every 7s) */
+@keyframes glitchMain {
+  0%,86%,100% { transform:translate(0,0); clip-path:none; filter:drop-shadow(0 0 24px rgba(30,61,92,.18)); }
+  87%  { transform:translate(-7px,0); clip-path:inset(12% 0 72% 0); filter:drop-shadow(0 0 10px rgba(30,61,92,.6)); }
+  88%  { transform:translate(5px,0);  clip-path:inset(55% 0 18% 0); filter:drop-shadow(0 0 30px rgba(109,140,166,.5)); }
+  89%  { transform:translate(-3px,2px); clip-path:inset(28% 0 44% 0); }
+  90%  { transform:translate(0,0); clip-path:none; filter:drop-shadow(0 0 24px rgba(30,61,92,.18)); }
+  91%  { transform:translate(-4px,-1px); clip-path:inset(68% 0 10% 0); filter:drop-shadow(0 0 16px rgba(30,61,92,.4)); }
+  92%  { transform:translate(0,0); clip-path:none; filter:drop-shadow(0 0 24px rgba(30,61,92,.18)); }
+}
+@keyframes ghost1 {
+  0%,86%,92%,100% { opacity:0; transform:translate(0,0); }
+  87% { opacity:.55; transform:translate(10px,0); clip-path:inset(12% 0 72% 0); }
+  88% { opacity:.3;  transform:translate(-8px,0); clip-path:inset(55% 0 18% 0); }
+  89% { opacity:.45; transform:translate(6px,0);  clip-path:inset(28% 0 44% 0); }
+  90% { opacity:0; }
+  91% { opacity:.35; transform:translate(-5px,0); clip-path:inset(68% 0 10% 0); }
+}
+@keyframes ghost2 {
+  0%,87%,92%,100% { opacity:0; transform:translate(0,0); }
+  88% { opacity:.35; transform:translate(-10px,0); clip-path:inset(12% 0 72% 0); }
+  89% { opacity:.25; transform:translate(7px,0);   clip-path:inset(55% 0 18% 0); }
+  90% { opacity:.4;  transform:translate(-4px,2px); clip-path:inset(28% 0 44% 0); }
+  91% { opacity:0; }
+}
+/* Pixel float animations */
+@keyframes pf1 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(3px,-5px); } }
+@keyframes pf2 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-4px,4px); } }
+@keyframes pf3 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(2px,6px); } }
+@keyframes pf4 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-3px,-3px); } }
+
+/* Glitch flicker on the h1 */
+@keyframes h1glitch {
+  0%,91%,100% { clip-path:none; transform:translateY(0); }
+  92% { clip-path:inset(18% 0 68% 0); transform:translate(-3px,0) translateY(0); }
+  93% { clip-path:inset(55% 0 22% 0); transform:translate(4px,0) translateY(0); }
+  94% { clip-path:none; transform:translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,.h1,.tagline,.rule,.body,.ctas {
+    animation:none !important; opacity:1 !important; transform:none !important;
+  }
+  .pe-img { animation:none !important; }
+  .pe-g1, .pe-g2 { display:none; }
+  .strip-pulse { animation:none !important; }
+  .hud-render::before { animation:none !important; }
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width:1100px) {
+  .hero { grid-template-columns:1fr; }
+  .right { display:none; }
+}
+@media (max-width:900px) {
+  .strip { display:none; }
+  .hero { padding-left:0; }
+  .left { padding:40px 28px; }
+  .data-row { left:28px; }
+}
+@media (max-width:640px) {
+  .nav { padding:0 16px; }
+  .nav-brand { padding-right:16px; margin-right:16px; }
+  .nav-logo { padding-right:0; }
+  .nav-logo img { height:26px; }
+  .nav-links { display:none; }
+  .nav-meta { display:none; }
+  .nav-cta-btn { padding:9px 14px; font-size:10px; letter-spacing:.08em; margin-left:auto; }
+  .arrow-icon { display:none; }
+  .hero { padding-top:64px; }
+  .h1 { font-size:clamp(48px,12vw,76px); }
+  .left { padding:32px 20px 60px; }
+  .ctas { flex-direction:column; align-items:flex-start; }
+}
+
+/* ── SECTION 2 ──────────────────────────────────────────────── */
+.s2 {
+  position: relative;
+  z-index: 1;
+  padding-left: 44px;
+  border-top: 1px solid var(--ln2);
+}
+
+/* Header: 2-col editorial grid */
+.s2-head {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 0 56px;
+  padding: 72px 52px 56px 56px;
+  border-bottom: 1px solid var(--ln2);
+  align-items: end;
+}
+.s2-kicker {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 24px;
+}
+.s2-kicker::before {
+  content: '02';
+  border: 1px solid var(--g1);
+  padding: 3px 8px;
+  line-height: 1;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+.s2-h2 {
+  font-family: 'DINProCond', 'DINPro', sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 5.5vw, 88px);
+  line-height: .88;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+.s2-lead {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--blue);
+  align-self: end;
+  padding-bottom: 4px;
+}
+
+/* ── Accordion rows ───────────────────────────────────────────── */
+.s2-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  border-bottom: 1px solid var(--ln2);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.s2-row:hover { background: rgba(109,140,166,.025); }
+.s2-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--dark);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .3s ease;
+}
+.s2-row.active::before { transform: scaleY(1); }
+
+/* Large step number — left spine */
+.sr-num {
+  font-family: 'DINProCond', monospace;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--ln2);
+  line-height: 1;
+  letter-spacing: -.03em;
+  padding: 20px 0 20px 24px;
+  border-right: 1px solid var(--ln2);
+  display: flex;
+  align-items: flex-start;
+  transition: color .25s;
+  user-select: none;
+}
+.s2-row.active .sr-num { color: var(--dark); }
+
+/* Collapsed title bar */
+.sr-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 44px 20px 36px;
+}
+.sr-bar-text { flex: 1; }
+.sr-title {
+  display: block;
+  font-family: 'DINProCond', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.sr-meta {
+  display: block;
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--g2);
+}
+.sr-plus {
+  font-family: 'DINPro', monospace;
+  font-size: 24px;
+  color: var(--g2);
+  line-height: 1;
+  transition: transform .3s, color .25s;
+  flex-shrink: 0;
+}
+.s2-row.active .sr-plus { transform: rotate(45deg); color: var(--dark); }
+
+/* Expanded panel — 3-col: desc | 1px sep | data */
+.sr-panel {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1);
+  border-top: 1px solid transparent;
+}
+.s2-row.active .sr-panel {
+  max-height: 320px;
+  border-top-color: var(--ln2);
+}
+.sr-left {
+  padding: 28px 32px 36px 36px;
+  font-family: 'DINPro', monospace;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--g1);
+}
+.sr-sep { background: var(--ln2); }
+.sr-right { padding: 28px 32px 36px 32px; }
+.sr-right-fill { padding: 0; }
+
+/* Parameter key/value pairs */
+.s2-param {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ln);
+  font-family: 'DINPro', monospace;
+  font-size: 11.5px;
+}
+.s2-param:last-child { border-bottom: none; }
+.s2-param-k {
+  font-size: 9.5px;
+  color: var(--g1);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.s2-param-v { color: var(--dark); font-weight: 600; letter-spacing: .2px; }
+
+/* Stage 3: 2×2 component grid */
+.s2-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: var(--ln2);
+  min-height: 200px;
+}
+.s2-part {
+  background: var(--bg);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s2-part-name {
+  font-family: 'DINProCond', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.s2-part-gost {
+  font-family: 'DINPro', monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: var(--g1);
+  text-transform: uppercase;
+}
+
+/* Stage 4: checklist */
+.s2-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.s2-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ln);
+  font-family: 'DINPro', monospace;
+  font-size: 12px;
+  letter-spacing: .3px;
+  color: var(--dark);
+}
+.s2-checklist li:last-child { border-bottom: none; }
+.s2-chk {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--g1);
+  background: rgba(109,140,166,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--g1);
+}
+.s2-status {
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--g1);
+  background: rgba(109,140,166,.1);
+  font-family: 'DINPro', monospace;
+  font-size: 8.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--dark);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Trust callout */
+.s2-trust {
+  border-top: 1px solid var(--ln2);
+  border-bottom: 1px solid var(--ln2);
+  padding: 30px 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.trust-mark {
+  font-family: 'DINPro', monospace;
+  font-size: 8px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--g1);
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid var(--ln2);
+  flex-shrink: 0;
+  opacity: .7;
+}
+.trust-text {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--blue);
+  max-width: 680px;
+}
+.trust-text strong { color: var(--dark); font-weight: 700; }
+
+/* S2 responsive */
+@media (max-width: 1100px) {
+  .s2-head { grid-template-columns: 1fr; }
+  .s2-lead { display: none; }
+}
+@media (max-width: 900px) {
+  .s2 { padding-left: 0; }
+  .s2-head { padding: 56px 28px 48px; }
+  .s2-trust { padding: 24px 28px; flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .s2-head { padding: 40px 20px; }
+  .s2-row { grid-template-columns: 64px 1fr; }
+  .sr-num { font-size: 40px; padding-left: 16px; }
+  .sr-bar { padding: 18px 24px 18px 22px; }
+  .sr-panel { grid-template-columns: 1fr; }
+  .sr-sep { display: none; }
+  .sr-left { padding-bottom: 0; }
+  .sr-right, .sr-right-fill { padding: 0 22px 28px; }
+  .s2-parts { grid-template-columns: 1fr 1fr; }
+  .s2-trust { padding: 20px; }
+}
+
+/* ══ SECTION 4 · ГЕОГРАФИЯ ПОСТАВОК ══════════════════════════ */
+.s4 {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-top: 1px solid var(--ln2);
+  padding-left: 44px;
+}
+.s4-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 64px;
+  padding: 72px 52px 56px 56px;
+  border-bottom: 1px solid var(--ln2);
+  align-items: end;
+}
+.s4-kicker {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 24px;
+}
+.s4-kicker::before {
+  content: '04';
+  border: 1px solid var(--g1);
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  line-height: 1;
+}
+.s4-h2 {
+  font-family: 'DINProCond', 'DINPro', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 4.5vw, 68px);
+  line-height: .88;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+.s4-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.s4-lead {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--blue);
+}
+.s4-stats {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--ln2);
+  padding-top: 20px;
+}
+.s4-stat {
+  flex: 1;
+  border-right: 1px solid var(--ln2);
+  padding: 0 20px 0 0;
+}
+.s4-stat:first-child { padding-left: 0; }
+.s4-stat:last-child  { border-right: none; padding-left: 20px; }
+.s4-stat-num {
+  font-family: 'DINProCond', monospace;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.s4-stat-label {
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--g1);
+}
+/* Map container */
+.s4-map {
+  position: relative;
+  width: 100%;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+}
+#s4-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#s4-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+/* S4 responsive */
+@media (max-width: 1100px) {
+  .s4-head { grid-template-columns: 1fr; }
+  .s4-right { margin-top: 24px; }
+}
+@media (max-width: 900px) {
+  .s4 { padding-left: 0; }
+  .s4-head { padding: 56px 28px 48px; }
+  .s4-map { height: 780px; }
+}
+@media (max-width: 640px) {
+  .s4-head { padding: 40px 20px; }
+  .s4-stats { flex-direction: column; gap: 16px; }
+  .s4-stat { border-right: none; border-bottom: 1px solid rgba(109,140,166,.15); padding: 0 0 16px; }
+  .s4-stat:last-child { border-bottom: none; padding-left: 0; }
+  .s4-map { height: 560px; }
+}
+
+/* ══ SECTION 3 · НАПРАВЛЕНИЯ И РЕШЕНИЯ ════════════════════════ */
+.s3 {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--ln2);
+  padding-left: 44px;
+}
+
+/* Header */
+.s3-head {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 0 64px;
+  padding: 72px 52px 56px 56px;
+  border-bottom: 1px solid var(--ln2);
+  align-items: end;
+}
+.s3-kicker {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 24px;
+}
+.s3-kicker::before {
+  content: '03';
+  border: 1px solid var(--g1);
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  line-height: 1;
+}
+.s3-h2 {
+  font-family: 'DINProCond', 'DINPro', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: .88;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+.s3-lead {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--blue);
+  align-self: end;
+  padding-bottom: 4px;
+}
+
+/* ─ Asymmetric grid ──────────────────────────────────────────── */
+.s3-grid {
+  display: grid;
+  grid-template-columns: 5fr 3fr 3fr;
+  grid-template-areas:
+    "big  wide wide"
+    "big  sm1  sm2"
+    "cta  cta  cta";
+  background: var(--ln2);
+  gap: 1px;
+}
+
+/* Base card */
+.s3-card {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  transition: background .2s;
+}
+.s3-card:hover { background: var(--bg2); }
+
+/* Card grid placements */
+.s3-d1   { grid-area: big;  display: flex; flex-direction: column; }
+.s3-d2   { grid-area: wide; padding: 36px 40px 32px; }
+.s3-d3   { grid-area: sm1;  padding: 28px 32px 24px; }
+.s3-d4   { grid-area: sm2;  padding: 28px 32px 24px; }
+.s3-cta  { grid-area: cta;  background: var(--dark); }
+
+/* ─ D1: Big card structure ───────────────────────────────────── */
+.s3-visual {
+  background: var(--dark);
+  position: relative; /* contains .s3-schema and .s3-vis-hover */
+  overflow: hidden;
+  padding: 36px 40px 32px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background .25s;
+}
+.s3-d1:hover .s3-visual { background: rgba(10,32,54,.96); }
+.s3-body { padding: 30px 40px; flex: 1; }
+
+/* ─ Number labels ────────────────────────────────────────────── */
+.s3-num {
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--g1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.s3-num::after { content: ''; height: 1px; width: 28px; background: var(--ln2); }
+.s3-num-inv {
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--g1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.s3-num-inv::after { content: ''; height: 1px; width: 28px; background: rgba(109,140,166,.3); }
+
+/* ─ Typography ───────────────────────────────────────────────── */
+.s3-title {
+  font-family: 'DINProCond', monospace;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.05;
+  margin-bottom: 5px;
+}
+.s3-title-inv {
+  font-family: 'DINProCond', monospace;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.s3-title-sm {
+  font-family: 'DINProCond', monospace;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--dark);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.s3-sub  { font-size: 10.5px; color: var(--g1); letter-spacing: .5px; margin-bottom: 18px; line-height: 1.5; }
+.s3-sub-inv { font-size: 10.5px; color: var(--g1); letter-spacing: .5px; line-height: 1.5; }
+.s3-desc { font-size: 12.5px; line-height: 1.65; color: var(--blue); margin-bottom: 20px; }
+.s3-desc-sm { font-size: 11.5px; line-height: 1.65; color: var(--blue); margin-bottom: 16px; }
+
+/* ─ Tags ─────────────────────────────────────────────────────── */
+.s3-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.s3-tag {
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--g1);
+  padding: 3px 7px;
+  border: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+.s3-tag-inv {
+  font-family: 'DINPro', monospace;
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--g1);
+  padding: 3px 8px;
+  border: 1px solid rgba(109,140,166,.35);
+  display: inline-block;
+}
+
+/* ─ Fitting symbols row (D2) ─────────────────────────────────── */
+.s3-fittings {
+  display: flex;
+  gap: 28px;
+  align-items: flex-end;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  margin: 16px 0 22px;
+}
+.s3-fitting { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.s3-fitting-lbl {
+  font-family: 'DINPro', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--g2);
+  white-space: nowrap;
+}
+
+/* ─ Hover reveal bar ─────────────────────────────────────────── */
+.s3-hover-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15,42,68,.95);
+  padding: 9px 40px;
+  font-family: 'DINPro', monospace;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  color: var(--g1);
+  transform: translateY(100%);
+  transition: transform .3s ease;
+}
+.s3-card:hover .s3-hover-bar { transform: translateY(0); }
+.s3-d3 .s3-hover-bar, .s3-d4 .s3-hover-bar { padding: 9px 32px; }
+
+/* Hover bar for dark visual area (D1) */
+.s3-vis-hover {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,.72);
+  padding: 10px 40px;
+  font-family: 'DINPro', monospace;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  color: var(--g1);
+  transform: translateY(100%);
+  transition: transform .3s ease;
+}
+.s3-d1:hover .s3-vis-hover { transform: translateY(0); }
+
+/* ─ Decorative accent lines ──────────────────────────────────── */
+.s3-d2::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--dark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+.s3-d2:hover::after { transform: scaleX(1); }
+.s3-d3::before, .s3-d4::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--dark);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .35s ease;
+}
+.s3-d3:hover::before, .s3-d4:hover::before { transform: scaleY(1); }
+
+/* ─ Schema decorations (abs-positioned SVGs) ─────────────────── */
+.s3-schema {
+  position: absolute;
+  pointer-events: none;
+  opacity: .2;
+  transition: opacity .3s;
+}
+.s3-card:hover .s3-schema   { opacity: .45; }
+.s3-d1 .s3-schema           { opacity: .18; }
+.s3-d1:hover .s3-schema     { opacity: .35; }
+
+/* ─ CTA ──────────────────────────────────────────────────────── */
+.s3-cta-inner {
+  padding: 40px 52px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+.s3-cta-text {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--g2);
+  max-width: 520px;
+}
+.s3-cta-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.s3-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background: var(--white);
+  color: var(--dark);
+  font-family: 'DINPro', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.s3-btn:hover { background: var(--bg2); }
+.s3-btn-alt {
+  font-family: 'DINPro', monospace;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--g1);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(109,140,166,.4);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.s3-btn-alt:hover { color: var(--g2); }
+
+/* ─ S3 Responsive ────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .s3-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "big  big"
+      "wide wide"
+      "sm1  sm2"
+      "cta  cta";
+  }
+  .s3-visual { min-height: 200px; }
+}
+@media (max-width: 900px) {
+  .s3 { padding-left: 0; }
+  .s3-head { grid-template-columns: 1fr; padding: 56px 28px 48px; }
+  .s3-lead { display: none; }
+  .s3-cta-inner { grid-template-columns: 1fr; padding: 32px 28px; }
+  .s3-cta-actions { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .s3-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "big" "wide" "sm1" "sm2" "cta";
+  }
+  .s3-head { padding: 40px 20px; }
+  .s3-d2   { padding: 24px 20px 20px; }
+  .s3-d3, .s3-d4 { padding: 22px 20px 20px; }
+  .s3-body   { padding: 24px 20px; }
+  .s3-visual { padding: 24px 20px; min-height: 180px; }
+  .s3-cta-inner { padding: 28px 20px; }
+  .s3-hover-bar { padding: 9px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" style="opacity: 1;">
+  <div class="nav-brand">
+    <span class="nav-back">←</span>
+    <span class="nav-tag">ПЭ_</span>
+  </div>
+  <div class="nav-logo">
+    <img src="mqknpb51-PE_logo_blue.png" alt="Промышленная Энергетика">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Продукция</a></li>
+    <li><a href="#">Возможности</a></li>
+    <li><a href="#">Сертификаты</a></li>
+    <li><a href="#">Контакты</a></li>
+  </ul>
+  <div class="nav-meta">
+    <span id="nav-clock">--:--:--</span>
+    <span>/ ТЭС·АЭС</span>
+  </div>
+  <a href="#" class="nav-cta-btn">Запросить расчёт <span class="arrow-icon">↗</span></a>
+</nav>
+
+<!-- LEFT STRIP -->
+<aside class="strip" aria-hidden="true">
+  <span class="strip-yr">2026</span>
+  <div class="strip-pulse"></div>
+  <span class="strip-txt">Завод Промышленная Энергетика</span>
+</aside>
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- LEFT: Content block -->
+  <div class="left">
+
+    <div class="eyebrow">
+      <span class="ey-num">01</span>
+      <span class="ey-label">Чертёж</span>
+    </div>
+
+    <!-- Headline — 2 строки как в референсе -->
+    <h1 class="h1">
+      ИЗГОТОВЛЕНИЕ<br>
+      <span class="h1-l2">ПОД ДАВЛЕНИЕМ</span>
+    </h1>
+
+    <!-- Tagline — "FUNCTIONAL. DIGITAL. UNAPOLOGETIC." format -->
+    <p class="tagline">
+      ТОЧНО<span class="sep">.</span>
+      НАДЁЖНО<span class="sep">.</span>
+      ПО ЧЕРТЕЖУ.
+    </p>
+
+    <div class="rule" data-label="ПЭ-00.001 / ТР ТС 032 / СЕРИЯ RU 0418908"></div>
+
+    <p class="body">
+      Производство деталей и сборочных единиц для тепловых и атомных электростанций.
+      Изготовление строго по конструкторской документации заказчика.
+      Поставка по всей России.
+    </p>
+
+    <!-- CTAs — "EXPLORE WORK ↗  [VIEW MANIFESTO]" structure -->
+    <div class="ctas">
+      <a href="#" class="btn-fill">Запросить расчёт <span class="ic">↗</span></a>
+      <a href="#" class="btn-ghost">
+        <span class="bk">[</span>&nbsp;Каталог продукции&nbsp;<span class="bk">]</span>
+      </a>
+    </div>
+
+    <!-- Bottom technical data row -->
+    <div class="data-row" aria-hidden="true">
+      <span>ТР ТС 032</span>
+      <span>ГОСТ 5520</span>
+      <span>PN 25 / DN 120</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Visual element -->
+  <div class="right">
+    <div class="right-glow"></div>
+
+    <!-- Structural cross-hair lines -->
+    <div class="cross-h"></div>
+    <div class="cross-v"></div>
+
+    <!-- Frame corners -->
+    <div class="rf">
+      <div class="c c-tl"></div>
+      <div class="c c-tr"></div>
+      <div class="c c-bl"></div>
+      <div class="c c-br"></div>
+    </div>
+
+    <!-- Pixel cloud — brand blues as "color dust" -->
+    <svg class="pixel-cloud" viewBox="0 0 600 600" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top scatter -->
+      <rect x="50" y="55" width="6" height="6" fill="#1E3D5C" opacity=".9" style="animation:pf1 3.2s ease-in-out infinite"></rect>
+      <rect x="68" y="40" width="4" height="4" fill="#6D8CA6" opacity=".7" style="animation:pf2 4.0s ease-in-out infinite"></rect>
+      <rect x="90" y="72" width="10" height="10" fill="#1E3D5C" opacity=".6" style="animation:pf3 2.8s ease-in-out infinite"></rect>
+      <rect x="130" y="48" width="4" height="4" fill="#A9B7C6" opacity=".4" style="animation:pf4 3.5s ease-in-out infinite"></rect>
+      <rect x="160" y="65" width="6" height="6" fill="#6D8CA6" opacity=".35" style="animation:pf1 4.4s ease-in-out .3s infinite"></rect>
+      <rect x="510" y="55" width="6" height="6" fill="#1E3D5C" opacity=".8" style="animation:pf2 3.1s ease-in-out .5s infinite"></rect>
+      <rect x="535" y="40" width="4" height="4" fill="#6D8CA6" opacity=".6" style="animation:pf4 4.2s ease-in-out .2s infinite"></rect>
+      <rect x="556" y="75" width="10" height="10" fill="#1E3D5C" opacity=".5" style="animation:pf1 2.9s ease-in-out .7s infinite"></rect>
+      <rect x="475" y="50" width="4" height="4" fill="#A9B7C6" opacity=".3" style="animation:pf3 3.8s ease-in-out .1s infinite"></rect>
+
+      <!-- Left side scatter -->
+      <rect x="38" y="160" width="4" height="4" fill="#6D8CA6" opacity=".5" style="animation:pf2 3.0s ease-in-out .4s infinite"></rect>
+      <rect x="56" y="205" width="8" height="8" fill="#1E3D5C" opacity=".8" style="animation:pf4 3.6s ease-in-out .2s infinite"></rect>
+      <rect x="40" y="250" width="4" height="4" fill="#6D8CA6" opacity=".45" style="animation:pf1 4.1s ease-in-out .8s infinite"></rect>
+      <rect x="62" y="295" width="6" height="6" fill="#1E3D5C" opacity=".6" style="animation:pf3 3.3s ease-in-out .5s infinite"></rect>
+      <rect x="44" y="340" width="4" height="4" fill="#A9B7C6" opacity=".3" style="animation:pf2 4.5s ease-in-out .1s infinite"></rect>
+      <!-- Right side scatter -->
+      <rect x="546" y="160" width="4" height="4" fill="#6D8CA6" opacity=".55" style="animation:pf4 3.0s ease-in-out .6s infinite"></rect>
+      <rect x="530" y="205" width="8" height="8" fill="#1E3D5C" opacity=".9" style="animation:pf1 2.7s ease-in-out .3s infinite"></rect>
+      <rect x="548" y="252" width="4" height="4" fill="#A9B7C6" opacity=".4" style="animation:pf3 3.9s ease-in-out .9s infinite"></rect>
+      <rect x="534" y="295" width="6" height="6" fill="#1E3D5C" opacity=".65" style="animation:pf2 3.4s ease-in-out .4s infinite"></rect>
+      <rect x="550" y="340" width="4" height="4" fill="#6D8CA6" opacity=".45" style="animation:pf1 4.2s ease-in-out .7s infinite"></rect>
+
+      <!-- Bottom scatter -->
+      <rect x="55" y="430" width="8" height="8" fill="#1E3D5C" opacity=".7" style="animation:pf3 3.2s ease-in-out .5s infinite"></rect>
+      <rect x="78" y="465" width="4" height="4" fill="#6D8CA6" opacity=".5" style="animation:pf1 4.0s ease-in-out .3s infinite"></rect>
+      <rect x="100" y="498" width="6" height="6" fill="#A9B7C6" opacity=".3" style="animation:pf4 2.8s ease-in-out .8s infinite"></rect>
+      <rect x="510" y="430" width="6" height="6" fill="#1E3D5C" opacity=".6" style="animation:pf2 3.4s ease-in-out .2s infinite"></rect>
+      <rect x="535" y="468" width="4" height="4" fill="#6D8CA6" opacity=".8" style="animation:pf3 3.9s ease-in-out .6s infinite"></rect>
+      <rect x="556" y="505" width="8" height="8" fill="#1E3D5C" opacity=".5" style="animation:pf1 3.1s ease-in-out .4s infinite"></rect>
+
+      <!-- Large "chunk" pixels like reference — bigger blocks -->
+      <rect x="68" y="80" width="14" height="14" fill="#1E3D5C" opacity=".5" style="animation:pf2 5.2s ease-in-out infinite"></rect>
+      <rect x="510" y="80" width="14" height="14" fill="#1E3D5C" opacity=".6" style="animation:pf4 5.8s ease-in-out .5s infinite"></rect>
+      <rect x="68" y="455" width="14" height="14" fill="#1E3D5C" opacity=".45" style="animation:pf1 4.9s ease-in-out 1s infinite"></rect>
+      <rect x="510" y="455" width="14" height="14" fill="#6D8CA6" opacity=".4" style="animation:pf3 5.5s ease-in-out .3s infinite"></rect>
+
+      <!-- Mid field sparse pixels -->
+      <rect x="120" y="100" width="4" height="4" fill="#6D8CA6" opacity=".3" style="animation:pf4 4.3s ease-in-out .7s infinite"></rect>
+      <rect x="460" y="100" width="4" height="4" fill="#6D8CA6" opacity=".25" style="animation:pf2 3.7s ease-in-out .2s infinite"></rect>
+      <rect x="120" y="455" width="4" height="4" fill="#1E3D5C" opacity=".35" style="animation:pf1 3.5s ease-in-out .9s infinite"></rect>
+      <rect x="460" y="455" width="4" height="4" fill="#1E3D5C" opacity=".3" style="animation:pf3 4.0s ease-in-out .1s infinite"></rect>
+
+      <!-- Horizontal "glitch lines" — pixel rows scattered like the reference -->
+      <rect x="52" y="185" width="28" height="2" fill="#6D8CA6" opacity=".15" style="animation:pf2 6s ease-in-out .8s infinite"></rect>
+      <rect x="520" y="195" width="22" height="2" fill="#6D8CA6" opacity=".12" style="animation:pf4 5.5s ease-in-out .4s infinite"></rect>
+      <rect x="48" y="380" width="30" height="2" fill="#1E3D5C" opacity=".2" style="animation:pf1 6.2s ease-in-out .2s infinite"></rect>
+      <rect x="524" y="375" width="24" height="2" fill="#1E3D5C" opacity=".18" style="animation:pf3 5.8s ease-in-out 1.1s infinite"></rect>
+    </svg>
+
+    <!-- PE SIGN — main visual element with CSS glitch -->
+    <div class="pe-wrap">
+      <img class="pe-img" src="mqknpbek-PE_sign_blue.png" alt="Промышленная Энергетика — знак">
+      <div class="pe-g1"></div>
+      <div class="pe-g2"></div>
+    </div>
+
+    <!-- HUD: "РЕНДЕР 01" — matches reference "RENDERING 01" -->
+    <div class="hud hud-render">РЕНДЕР 01</div>
+
+    <!-- HUD: Coordinates — Chelyabinsk (real) -->
+    <div class="hud hud-coords">
+      <p>X_<span>54.7431</span></p>
+      <p>Y_<span>61.2344</span></p>
+      <p>Z_<span>+320.0</span></p>
+    </div>
+
+    <!-- HUD: Top-right info -->
+    <div class="hud hud-info">
+      <p>ТЭС / АЭС</p>
+      <p>PN 25 МПа</p>
+    </div>
+
+    <!-- HUD: Scene label — matches "//SCN_01" -->
+    <div class="hud hud-scene">//ПЭ_01</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 · ОТ ЧЕРТЕЖА ДО ПОСТАВКИ
+════════════════════════════════════════════════════════════ -->
+<section class="s2" id="cycle">
+
+  <header class="s2-head">
+    <p class="s2-kicker">Комплексный цикл</p>
+    <h2 class="s2-h2">Берём на себя путь<br>от чертежа до<br>готовой поставки</h2>
+    <p class="s2-lead">От анализа технического задания и подбора исполнения до изготовления, контроля, комплектации документации и отгрузки продукции на объект.</p>
+  </header>
+
+  <div class="s2-acc">
+
+    <!-- ── Row 01: Анализ задачи ── -->
+    <div class="s2-row active" data-stage="1">
+      <div class="sr-num">01</div>
+      <div class="sr-content">
+        <div class="sr-bar">
+          <div class="sr-bar-text">
+            <span class="sr-title">Анализ задачи</span>
+            <span class="sr-meta">чертёж · спецификация · ТЗ</span>
+          </div>
+          <span class="sr-plus">+</span>
+        </div>
+        <div class="sr-panel">
+          <div class="sr-left">Изучаем чертёж, спецификацию, параметры среды, давление, температуру, материал и требования объекта.</div>
+          <div class="sr-sep"></div>
+          <div class="sr-right">
+            <div class="s2-param"><span class="s2-param-k">Документ</span><span class="s2-param-v">чертёж / ТЗ / ОСТ / ТУ</span></div>
+            <div class="s2-param"><span class="s2-param-k">DN</span><span class="s2-param-v">15 — 1400 мм</span></div>
+            <div class="s2-param"><span class="s2-param-k">PN</span><span class="s2-param-v">до 400 кгс/см²</span></div>
+            <div class="s2-param"><span class="s2-param-k">Температура</span><span class="s2-param-v">−70 … +600 °C</span></div>
+            <div class="s2-param"><span class="s2-param-k">Среда</span><span class="s2-param-v">нефть · газ · пар · вода</span></div>
+            <div class="s2-param"><span class="s2-param-k">Стандарт</span><span class="s2-param-v">ГОСТ · ОСТ · ТУ · DIN · ANSI</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Row 02: Подбор исполнения ── -->
+    <div class="s2-row" data-stage="2">
+      <div class="sr-num">02</div>
+      <div class="sr-content">
+        <div class="sr-bar">
+          <div class="sr-bar-text">
+            <span class="sr-title">Подбор исполнения</span>
+            <span class="sr-meta">материал · стандарт · тип</span>
+          </div>
+          <span class="sr-plus">+</span>
+        </div>
+        <div class="sr-panel">
+          <div class="sr-left">Определяем стандарт, марку стали, тип детали, способ изготовления и требования к контролю.</div>
+          <div class="sr-sep"></div>
+          <div class="sr-right">
+            <div class="s2-param"><span class="s2-param-k">Стандарт</span><span class="s2-param-v">ГОСТ 17375</span></div>
+            <div class="s2-param"><span class="s2-param-k">Материал</span><span class="s2-param-v">Сталь 09Г2С</span></div>
+            <div class="s2-param"><span class="s2-param-k">Тип</span><span class="s2-param-v">штампосварной</span></div>
+            <div class="s2-param"><span class="s2-param-k">Давление</span><span class="s2-param-v">PN 25 · 2,5 МПа</span></div>
+            <div class="s2-param"><span class="s2-param-k">Темп.</span><span class="s2-param-v">до +300 °C</span></div>
+            <div class="s2-param"><span class="s2-param-k">Контроль</span><span class="s2-param-v">УЗК + ВИК</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Row 03: Производство и комплектация ── -->
+    <div class="s2-row" data-stage="3">
+      <div class="sr-num">03</div>
+      <div class="sr-content">
+        <div class="sr-bar">
+          <div class="sr-bar-text">
+            <span class="sr-title">Производство и комплектация</span>
+            <span class="sr-meta">изготовление · подбор · фасонные детали</span>
+          </div>
+          <span class="sr-plus">+</span>
+        </div>
+        <div class="sr-panel">
+          <div class="sr-left">Изготавливаем или комплектуем отводы, тройники, переходы, фланцы, трубы и арматуру под параметры объекта.</div>
+          <div class="sr-sep"></div>
+          <div class="sr-right sr-right-fill">
+            <div class="s2-parts">
+              <div class="s2-part">
+                <span class="s2-part-name">Отвод 90°</span>
+                <span class="s2-part-gost">ГОСТ 17375</span>
+              </div>
+              <div class="s2-part">
+                <span class="s2-part-name">Тройник</span>
+                <span class="s2-part-gost">ГОСТ 17376</span>
+              </div>
+              <div class="s2-part">
+                <span class="s2-part-name">Фланец</span>
+                <span class="s2-part-gost">ГОСТ 33259</span>
+              </div>
+              <div class="s2-part">
+                <span class="s2-part-name">Переход</span>
+                <span class="s2-part-gost">ГОСТ 17378</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Row 04: Контроль и поставка ── -->
+    <div class="s2-row" data-stage="4">
+      <div class="sr-num">04</div>
+      <div class="sr-content">
+        <div class="sr-bar">
+          <div class="sr-bar-text">
+            <span class="sr-title">Контроль и поставка</span>
+            <span class="sr-meta">ОТК · документация · отгрузка</span>
+          </div>
+          <span class="sr-plus">+</span>
+        </div>
+        <div class="sr-panel">
+          <div class="sr-left">Проверяем геометрию, комплектность, маркировку, сопроводительные документы и организуем отгрузку на объект.</div>
+          <div class="sr-sep"></div>
+          <div class="sr-right">
+            <ul class="s2-checklist">
+              <li><span class="s2-chk">✓</span>Геометрия изделий</li>
+              <li><span class="s2-chk">✓</span>Маркировка плавки</li>
+              <li><span class="s2-chk">✓</span>Сварные швы</li>
+              <li><span class="s2-chk">✓</span>Комплектность</li>
+              <li><span class="s2-chk">✓</span>Паспорт · Сертификат · Протоколы</li>
+            </ul>
+            <div class="s2-status">Статус · Готово к отгрузке</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .s2-acc -->
+
+  <!-- Trust callout -->
+  <div class="s2-trust">
+    <div class="trust-mark">// ИНЖЕНЕРНАЯ ЗАМЕТКА</div>
+    <p class="trust-text">Каждая поставка рассчитывается под реальные параметры трубопровода: <strong>давление, температуру, рабочую среду, материал, стандарт</strong> и условия эксплуатации.</p>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 3 · НАПРАВЛЕНИЯ И РЕШЕНИЯ
+════════════════════════════════════════════════════════════ -->
+<section class="s3" id="directions">
+
+  <header class="s3-head">
+    <p class="s3-kicker">Производственные направления</p>
+    <h2 class="s3-h2">Решения для<br>трубопроводов<br>ТЭС, АЭС<br>и промышленных<br>объектов</h2>
+    <p class="s3-lead">Производим и комплектуем трубопроводные изделия под проектные требования — от стандартных деталей до нестандартных элементов по чертежам заказчика, с учётом давления, температуры, среды, материала и нормативной базы.</p>
+  </header>
+
+  <div class="s3-grid">
+
+    <!-- ── D1: Dominant block · ТЭС / АЭС ────────────────── -->
+    <div class="s3-card s3-d1">
+
+      <!-- Dark visual area -->
+      <div class="s3-visual">
+
+        <!-- Pipe cross-section schematic -->
+        <svg class="s3-schema" viewBox="0 0 280 220" width="260" height="204" style="bottom:0;right:-16px;" aria-hidden="true" fill="none">
+          <!-- Outer pipe circle (OD) -->
+          <circle cx="138" cy="118" r="76" fill="rgba(30,61,92,.45)" stroke="rgba(169,183,198,.3)" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <!-- Inner bore circle -->
+          <circle cx="138" cy="118" r="59" fill="rgba(15,42,68,.7)" stroke="rgba(169,183,198,.6)" stroke-width="1.5"/>
+          <!-- Center crosshairs -->
+          <line x1="40" y1="118" x2="236" y2="118" stroke="rgba(109,140,166,.35)" stroke-width=".7" stroke-dasharray="9 4"/>
+          <line x1="138" y1="28" x2="138" y2="208" stroke="rgba(109,140,166,.35)" stroke-width=".7" stroke-dasharray="9 4"/>
+          <circle cx="138" cy="118" r="2.5" fill="rgba(109,140,166,.4)"/>
+          <!-- DN dimension (bore radius) -->
+          <line x1="138" y1="22" x2="197" y2="22" stroke="rgba(109,140,166,.5)" stroke-width=".8"/>
+          <line x1="138" y1="17" x2="138" y2="27" stroke="rgba(109,140,166,.5)" stroke-width=".8"/>
+          <line x1="197" y1="17" x2="197" y2="27" stroke="rgba(109,140,166,.5)" stroke-width=".8"/>
+          <text x="170" y="17" text-anchor="middle" font-family="DINPro,monospace" font-size="9" fill="rgba(169,183,198,.55)" letter-spacing=".5">DN</text>
+          <!-- S callout (wall thickness) -->
+          <line x1="222" y1="48" x2="204" y2="66" stroke="rgba(109,140,166,.4)" stroke-width=".7"/>
+          <text x="227" y="46" font-family="DINPro,monospace" font-size="8.5" fill="rgba(169,183,198,.5)" letter-spacing=".4">S=14</text>
+          <!-- PN inset -->
+          <rect x="106" y="97" width="64" height="42" fill="rgba(109,140,166,.1)" stroke="rgba(109,140,166,.2)" stroke-width=".7"/>
+          <text x="138" y="114" text-anchor="middle" font-family="DINPro,monospace" font-size="7.5" fill="rgba(109,140,166,.65)" letter-spacing="1">PN 25</text>
+          <text x="138" y="130" text-anchor="middle" font-family="DINProCond,monospace" font-size="15" fill="rgba(255,255,255,.4)" font-weight="900" letter-spacing=".02em">09Г2С</text>
+        </svg>
+
+        <!-- Top: number + tags -->
+        <div>
+          <div class="s3-num-inv">01</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;">
+            <span class="s3-tag-inv">ТЭС / АЭС</span>
+            <span class="s3-tag-inv">ГОСТ / ОСТ</span>
+            <span class="s3-tag-inv">СТО ЦКТИ</span>
+          </div>
+        </div>
+
+        <!-- Bottom: title + sub -->
+        <div>
+          <h3 class="s3-title-inv">Детали трубопроводов<br>для ТЭС и АЭС</h3>
+          <p class="s3-sub-inv">Объекты тепловой и атомной энергетики</p>
+        </div>
+
+        <!-- Hover reveal -->
+        <div class="s3-vis-hover">Материалы: ст. 09Г2С · 12Х18Н10Т · 15ГС · 15Х1М1Ф · Документация: паспорт, сертификат, ПТД</div>
+      </div><!-- /.s3-visual -->
+
+      <!-- Light content area -->
+      <div class="s3-body">
+        <p class="s3-desc">Изготавливаем детали трубопроводов для объектов тепловой и атомной энергетики по ГОСТ, ОСТ, ТУ, СТО, СТО ЦКТИ и СТО СРО-П. Полный пакет сопроводительной документации.</p>
+        <div class="s3-tags">
+          <span class="s3-tag">DN 25–1400</span>
+          <span class="s3-tag">PN до 250</span>
+          <span class="s3-tag">Паспорт</span>
+          <span class="s3-tag">Легир. стали</span>
+          <span class="s3-tag">ГОСТ 17375–17379</span>
+        </div>
+      </div>
+
+    </div><!-- /.s3-d1 -->
+
+    <!-- ── D2: Wide card · Отводы / тройники / переходы ─── -->
+    <div class="s3-card s3-d2">
+
+      <div class="s3-num">02</div>
+      <h3 class="s3-title">Отводы, тройники,<br>переходы и заглушки</h3>
+      <p class="s3-sub">Соединительные детали трубопроводов</p>
+
+      <!-- 4 fitting symbols -->
+      <div class="s3-fittings">
+
+        <div class="s3-fitting">
+          <svg viewBox="0 0 48 52" width="44" height="48" fill="none" aria-hidden="true">
+            <line x1="0" y1="16" x2="22" y2="16" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="0" y1="28" x2="22" y2="28" stroke="#6D8CA6" stroke-width="1.3"/>
+            <path d="M 22,16 A 16,16 0 0,1 38,32" stroke="#6D8CA6" stroke-width="1.3"/>
+            <path d="M 22,28 A  4, 4 0 0,1 26,32" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="26" y1="32" x2="26" y2="52" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="38" y1="32" x2="38" y2="52" stroke="#6D8CA6" stroke-width="1.3"/>
+          </svg>
+          <span class="s3-fitting-lbl">Отвод</span>
+        </div>
+
+        <div class="s3-fitting">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+            <line x1="0"  y1="20" x2="48" y2="20" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="0"  y1="32" x2="18" y2="32" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="30" y1="32" x2="48" y2="32" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="18" y1="32" x2="18" y2="48" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="30" y1="32" x2="30" y2="48" stroke="#6D8CA6" stroke-width="1.3"/>
+          </svg>
+          <span class="s3-fitting-lbl">Тройник</span>
+        </div>
+
+        <div class="s3-fitting">
+          <svg viewBox="0 0 52 48" width="48" height="44" fill="none" aria-hidden="true">
+            <line x1="0"  y1="10" x2="52" y2="17" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="0"  y1="34" x2="52" y2="27" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="0"  y1="10" x2="0"  y2="34" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="52" y1="17" x2="52" y2="27" stroke="#6D8CA6" stroke-width="1.3"/>
+          </svg>
+          <span class="s3-fitting-lbl">Переход</span>
+        </div>
+
+        <div class="s3-fitting">
+          <svg viewBox="0 0 48 44" width="44" height="40" fill="none" aria-hidden="true">
+            <line x1="0"  y1="14" x2="32" y2="14" stroke="#6D8CA6" stroke-width="1.3"/>
+            <line x1="0"  y1="30" x2="32" y2="30" stroke="#6D8CA6" stroke-width="1.3"/>
+            <path d="M 32,14 A 8,8 0 0,1 32,30" fill="rgba(109,140,166,.07)" stroke="#6D8CA6" stroke-width="1.3"/>
+          </svg>
+          <span class="s3-fitting-lbl">Заглушка</span>
+        </div>
+
+      </div><!-- /.s3-fittings -->
+
+      <p class="s3-desc">Производим соединительные детали для изменения направления, разветвления, сужения трубопровода и его закрытия — под давление, температуру и марку стали заказчика.</p>
+      <div class="s3-tags">
+        <span class="s3-tag">DN 25–1200</span>
+        <span class="s3-tag">PN до 250</span>
+        <span class="s3-tag">ГОСТ 17375–17379</span>
+        <span class="s3-tag">Бесшовные</span>
+        <span class="s3-tag">Сварные</span>
+      </div>
+
+      <div class="s3-hover-bar">Угловые и секционные · Штамповка · Сегментная сварка · Конические и соосные переходы</div>
+    </div><!-- /.s3-d2 -->
+
+    <!-- ── D3: Compact · Трубы / изоляция ────────────────── -->
+    <div class="s3-card s3-d3">
+
+      <!-- Insulated pipe cross-section (abs) -->
+      <svg class="s3-schema" viewBox="0 0 120 120" width="108" height="108" style="bottom:-10px;right:-10px;" aria-hidden="true" fill="none">
+        <circle cx="60" cy="60" r="52" fill="rgba(109,140,166,.05)" stroke="#A0B0BC" stroke-width="1" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="60" r="38" fill="rgba(30,61,92,.08)" stroke="#6D8CA6" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="28" fill="rgba(15,42,68,.06)" stroke="#6D8CA6" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="60" cy="60" r="3"  fill="rgba(109,140,166,.35)"/>
+        <line x1="12" y1="60" x2="108" y2="60" stroke="#A0B0BC" stroke-width=".6" stroke-dasharray="6 3"/>
+        <line x1="60" y1="12" x2="60"  y2="108" stroke="#A0B0BC" stroke-width=".6" stroke-dasharray="6 3"/>
+        <text x="68" y="34" font-family="DINPro,monospace" font-size="8" fill="rgba(109,140,166,.55)" letter-spacing=".3">ВУС</text>
+        <text x="68" y="52" font-family="DINPro,monospace" font-size="7" fill="rgba(109,140,166,.4)" letter-spacing=".3">S</text>
+      </svg>
+
+      <div class="s3-num">03</div>
+      <h3 class="s3-title-sm">Трубы, изоляция<br>и покрытия</h3>
+      <p class="s3-sub">Комплектация под условия эксплуатации</p>
+      <p class="s3-desc-sm">Поставляем трубы с антикоррозионным и тепловым покрытием — ВУС, ППУ, ЦПП, ЭП, СЭП — под конкретные условия прокладки и среды.</p>
+      <div class="s3-tags">
+        <span class="s3-tag">ВУС</span>
+        <span class="s3-tag">ППУ</span>
+        <span class="s3-tag">ЦПП</span>
+        <span class="s3-tag">ЭП</span>
+        <span class="s3-tag">СЭП</span>
+      </div>
+
+      <div class="s3-hover-bar">Бесшовные · ГОСТ 8731 / 8733 · Сварные · ГОСТ 10705 / 20295</div>
+    </div><!-- /.s3-d3 -->
+
+    <!-- ── D4: Compact · Нестандартные узлы ──────────────── -->
+    <div class="s3-card s3-d4">
+
+      <!-- Custom part drawing fragment (abs) -->
+      <svg class="s3-schema" viewBox="0 0 120 100" width="108" height="90" style="bottom:-8px;right:-8px;" aria-hidden="true" fill="none">
+        <path d="M 22,82 L 22,28 L 52,16 L 82,28 L 94,50 L 82,82 Z" fill="rgba(109,140,166,.05)" stroke="#6D8CA6" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="13" y1="28" x2="13" y2="82" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="8"  y1="28" x2="18" y2="28" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="8"  y1="82" x2="18" y2="82" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="22" y1="90" x2="82" y2="90" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="22" y1="85" x2="22" y2="95" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="82" y1="85" x2="82" y2="95" stroke="#A0B0BC" stroke-width=".7"/>
+        <circle cx="57" cy="50" r="4" fill="none" stroke="#A0B0BC" stroke-width=".7"/>
+        <line x1="45" y1="50" x2="69" y2="50" stroke="#A0B0BC" stroke-width=".6" stroke-dasharray="3 2"/>
+        <line x1="57" y1="38" x2="57" y2="62" stroke="#A0B0BC" stroke-width=".6" stroke-dasharray="3 2"/>
+      </svg>
+
+      <div class="s3-num">04</div>
+      <h3 class="s3-title-sm">Нестандартные<br>узлы и изделия</h3>
+      <p class="s3-sub">По КД, чертежам и ТЗ заказчика</p>
+      <p class="s3-desc-sm">Изготавливаем фасонные части, переходники и специальные элементы по конструкторской документации заказчика — от единичного до серийного.</p>
+      <div class="s3-tags">
+        <span class="s3-tag">Чертёж</span>
+        <span class="s3-tag">ТЗ</span>
+        <span class="s3-tag">ОСТ / ТУ</span>
+        <span class="s3-tag">от 1 шт.</span>
+      </div>
+
+      <div class="s3-hover-bar">Узлы · Переходники · Фасонные части · Нестандартные конфигурации</div>
+    </div><!-- /.s3-d4 -->
+
+    <!-- ── CTA panel ──────────────────────────────────────── -->
+    <div class="s3-cta">
+      <div class="s3-cta-inner">
+        <p class="s3-cta-text">Готовы обсудить параметры вашего трубопровода. Подготовим технико-коммерческое предложение на основе технического задания, чертежей или проектной документации — в рабочие сроки.</p>
+        <div class="s3-cta-actions">
+          <button class="s3-btn">Подобрать решение по ТЗ ↗</button>
+          <span class="s3-btn-alt">Все направления производства</span>
+        </div>
+      </div>
+    </div><!-- /.s3-cta -->
+
+  </div><!-- /.s3-grid -->
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 4 · ГЕОГРАФИЯ ПОСТАВОК
+════════════════════════════════════════════════════════════ -->
+<section class="s4" id="geography">
+
+  <header class="s4-head">
+    <p class="s4-kicker">География поставок</p>
+    <h2 class="s4-h2">Поставки<br>на объекты ТЭС,<br>АЭС и ГРЭС</h2>
+    <div class="s4-right">
+      <p class="s4-lead">Производим и отгружаем детали трубопроводов для российских и зарубежных энергетических объектов. Работаем по требованиям объекта: нормативная база, материал, комплект документов.</p>
+      <div class="s4-stats">
+        <div class="s4-stat">
+          <span class="s4-stat-num">5</span>
+          <span class="s4-stat-label">Объектов поставки</span>
+        </div>
+        <div class="s4-stat">
+          <span class="s4-stat-num">2</span>
+          <span class="s4-stat-label">Международных проекта</span>
+        </div>
+        <div class="s4-stat">
+          <span class="s4-stat-num">3</span>
+          <span class="s4-stat-label">Страны</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="s4-map">
+    <div id="s4-wrap">
+      <canvas id="s4-canvas"></canvas>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// Live clock for nav — matches reference's timestamp in top-right
+(function clock() {
+  const el = document.getElementById('nav-clock');
+  if (!el) return;
+  function tick() {
+    const n = new Date();
+    el.textContent = [n.getHours(), n.getMinutes(), n.getSeconds()]
+      .map(v => String(v).padStart(2,'0')).join(':');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// Section 2 — accordion
+(function s2() {
+  const rows = document.querySelectorAll('.s2-row');
+  rows.forEach(row => {
+    row.addEventListener('click', () => {
+      if (row.classList.contains('active')) return;
+      rows.forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+    });
+  });
+})();
+
+// Cursor parallax on the right visual panel
+(function parallax() {
+  const right = document.querySelector('.right');
+  const wrap = document.querySelector('.pe-wrap');
+  const cloud = document.querySelector('.pixel-cloud');
+  if (!right || !wrap) return;
+  document.addEventListener('mousemove', e => {
+    const rx = right.getBoundingClientRect();
+    if (e.clientX < rx.left) return;
+    const cx = (e.clientX - rx.left) / rx.width - .5;
+    const cy = (e.clientY - rx.top)  / rx.height - .5;
+    wrap.style.transform  = `translate(${cx * -16}px, ${cy * -12}px)`;
+    if (cloud) cloud.style.transform = `translate(${cx * 8}px, ${cy * 6}px)`;
+  });
+})();
+
+// ── Section 4 · Geography map ────────────────────────────────
+(function geoMap() {
+  const canvas = document.getElementById('s4-canvas');
+  const container = document.getElementById('s4-wrap');
+  if (!canvas || !container) return;
+
+  /* Projection: -5°W–140°E, 5°N–78°N */
+  const LON_MIN = -5, LON_MAX = 140, LAT_MIN = 5, LAT_MAX = 78;
+  const lonToX = (lon, w) => ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * w;
+  const latToY = (lat, h) => ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * h;
+  const xToLon = (x, w) => (x / w) * (LON_MAX - LON_MIN) + LON_MIN;
+  const yToLat = (y, h) => LAT_MAX - (y / h) * (LAT_MAX - LAT_MIN);
+
+  const HUB = {
+    id: 'hub', label: 'Челябинск', sublabel: 'Штаб-квартира',
+    lon: 61.4, lat: 55.2, international: false,
+    labelSide: 'top', labelOff: 25, labelShiftY: -8, labelShiftX: 0,
+  };
+
+  const destinations = [
+    { id: 'ruppur',  label: 'АЭС «Руппур»',    sublabel: 'Бангладеш', lon: 89.6, lat: 21.4, international: true,  labelSide: 'right',  labelOff: 30, labelShiftY: 0,   labelShiftX: 0 },
+    { id: 'akkuju',  label: 'АЭС «Аккую»',     sublabel: 'Турция',    lon: 33.8, lat: 36.1, international: true,  labelSide: 'bottom', labelOff: 25, labelShiftY: 0,   labelShiftX: 0 },
+    { id: 'suvorov', label: 'Черепетская ГРЭС', sublabel: 'Суворов',   lon: 36.6, lat: 54.1, international: false, labelSide: 'top',    labelOff: 22, labelShiftY: -12, labelShiftX: -30 },
+    { id: 'omsk',    label: 'ТЭЦ-3',            sublabel: 'Омск',      lon: 73.4, lat: 55.0, international: false, labelSide: 'right',  labelOff: 30, labelShiftY: 0,   labelShiftX: 0 },
+    { id: 'kursk',   label: 'Курская АЭС-2',   sublabel: 'Курск',     lon: 36.2, lat: 51.7, international: false, labelSide: 'left',   labelOff: 25, labelShiftY: 8,   labelShiftX: 0 },
+  ];
+
+  const routes = [
+    { to: destinations[0], delay: 0 },
+    { to: destinations[1], delay: 0.4 },
+    { to: destinations[2], delay: 0.8 },
+    { to: destinations[3], delay: 1.1 },
+    { to: destinations[4], delay: 1.4 },
+  ];
+
+  const regionPolygons = [
+    [[32,70.5],[36,69.5],[40,68.5],[45,68],[50,68.5],[55,69],[60,68],[65,67],[70,67],[73,69],[77,71],[80,72],[84,73.5],[88,75],[93,76],[97,75],[102,77],[107,75],[112,73],[117,73],[122,72],[127,71],[132,68],[136,64],[140,60],[139,56],[135,50],[132,48],[128,47],[125,48],[120,50],[115,50],[110,48],[105,50],[100,50],[95,50],[90,47],[85,48],[80,50],[75,53],[70,52],[65,52],[60,54],[55,50],[50,47],[48,43],[46,42],[44,42],[42,42],[40,43],[38,44.5],[37,46],[36,47],[35,48],[34,49],[33,50],[32,51],[31,52],[30,54],[29,56],[28,58],[29,60],[30,63],[30,67],[32,70.5]],
+    [[5,58],[5,62],[7,63.5],[10,65],[13,67],[16,69],[19,70],[23,71],[27,71],[30,70],[28,67],[28,64],[28,61],[28,60],[26,59],[24,58],[20,57],[18,56],[15,55],[12,56],[10,57],[8,57.5],[5,58]],
+    [[-5,50.5],[-3.5,50.5],[-3,51.5],[-4,53],[-3.5,54.5],[-4,56.5],[-3,58],[-2,58.5],[0,58],[1.5,56],[2,54],[1.5,52],[1,51],[0,50.5],[-2,50.5],[-5,50.5]],
+    [[-10,51.5],[-9.5,52.5],[-9,53.5],[-8,54.5],[-7,55.5],[-6,54.5],[-6,53],[-7,51.5],[-10,51.5]],
+    [[-9.5,37],[-8,37.5],[-9,39.5],[-9,42],[-8,43.5],[-2,43.5],[0,43],[3,43],[3,42.5],[1,41],[-1,40],[-3,38],[-5.5,36.5],[-7.5,37],[-9.5,37]],
+    [[-4,48.5],[-2,49],[0,49],[2,49.5],[4,49.5],[5,48],[6,47.5],[7,48],[9,48],[11,48],[13,48.5],[15,49],[17,49],[19,49.5],[21,49.5],[23,50],[24,52],[24,54],[23,55.5],[21,56],[19,55.5],[17,54.5],[15,53.5],[13,52.5],[12,51],[10,49],[8,48],[6,47.5],[4,47.5],[2,48],[0,48],[-2,48],[-4,48.5]],
+    [[7.5,44],[9,44],[11,44.5],[13,46],[14,46.5],[16,46],[15,44.5],[13.5,43],[13,42],[13,41],[14,40],[15,39],[16,38.5],[16.5,39.5],[15.5,41],[14,42.5],[12.5,44],[10,44.5],[7.5,44]],
+    [[20,40.5],[22,40],[24,41.5],[26,42],[28,42],[28,40],[27,39],[26,38],[25,37.5],[24,37],[23,36],[22,36.5],[21,37],[20,38],[20,40.5]],
+    [[26,42],[27.5,41.5],[29,41.5],[31,41.5],[33,41.5],[35,41.5],[37,41],[39,41],[40,41],[41,41],[42.5,40.5],[43.5,40],[44,39],[44,38],[43.5,37.5],[42.5,37],[41,36.5],[40,36.5],[38,36.5],[36.5,37],[35,36.5],[34,36.5],[33,36.5],[31.5,36.5],[30,37],[29,37.5],[28,38],[27,39],[26.5,40],[26,42]],
+    [[40,43],[41,42.5],[42,42],[43,41.5],[44,41],[46,41.5],[48,41],[50,41],[51,42],[50,43],[48,43],[46,42.5],[44,42],[42,42],[40,43]],
+    [[34,42],[36,42],[38,41.5],[40,41],[42,40],[44,39],[46,38],[48,37.5],[50,37],[52,36.5],[54,36],[56,36],[58,36],[60,35.5],[62,35],[63,34],[64,33],[65,32],[66,31],[66,29.5],[65.5,28],[65,27],[64,26],[63,25.5],[62,25.5],[61,25.5],[60,25.5],[59,25.5],[58,26],[57,26.5],[56,27],[55,28],[54,29],[52,30.5],[50,32],[48,34],[46,36],[44,38],[42,39.5],[40,41],[38,41.5],[36,42],[34,42]],
+    [[35,30],[36,28.5],[37,27],[38,26],[39,25],[41,23],[43,21],[44.5,19],[45.5,17],[47,15.5],[49,15],[50,16],[52,17],[54,19],[55.5,21],[56,23],[55.5,25],[54,27],[52,29],[50,30],[48,32],[46,34],[44,36],[42,37],[40,38],[38,39],[36,40],[34.5,39],[33,37],[33,34.5],[34,32],[35,30]],
+    [[50,42],[52,42],[54,44],[55,47],[55,50],[54,52],[56,53],[58,53],[60,54],[63,54],[66,53],[69,52],[72,51],[75,52],[78,51],[80,50],[83,49],[85,48],[85,46],[84,44],[82,42],[80,40],[78,39],[76,38],[74,37.5],[72,37],[70,37],[68,37],[66,37],[64,36],[63,35],[62,35],[60,35.5],[58,36],[56,36],[54,36],[52,36.5],[50,37],[48,37.5],[46,38],[48,40],[50,42]],
+    [[61,37],[63,37.5],[66,37],[69,37],[71,36.5],[74,37.5],[75.5,36],[74.5,34],[73.5,32],[72.5,30],[71.5,28],[70.5,26],[69,25],[67,24.5],[65,25],[63.5,26],[62,28],[61.5,30],[61,32],[61,34],[61,37]],
+    [[68,35.5],[72,35],[76,34],[80,32],[84,28],[87,26],[88.5,24],[90,22.5],[92,22],[94,23.5],[96,26.5],[96,22],[94,20],[92,18.5],[90,16.5],[88,14.5],[86,13],[84,12],[82,11],[80,8.5],[78,10],[76,14],[74,18.5],[72,22.5],[70,26.5],[68,30],[68,35.5]],
+    [[80,10],[80.5,8],[81,7],[82,6.5],[82,7.5],[81.5,9],[80,10]],
+    [[75,40],[78,41],[80,42],[83,45],[87,47],[90,48],[95,49],[100,49],[105,50],[110,48],[115,50],[120,50],[125,48],[128,47],[130,48],[133,48],[135,49],[134,46],[131,43],[128,41],[125,39],[122,37],[120,35],[118,32],[116,29],[114,26],[112,23],[110,21],[108,19],[106,18],[104,17],[102,18],[100,20],[98,22],[96,24],[94,23],[92,22],[90,24],[87,27],[84,29],[82,30],[80,32],[78,34],[76,36],[75,38],[75,40]],
+    [[88,47],[90,48],[95,49],[100,49],[105,50],[110,48],[115,47],[112,44],[110,42],[107,42],[104,43],[100,44],[97,46],[93,47],[88,47]],
+    [[130,31],[131,33],[132,34],[133,35],[135,36],[137,37],[139,38],[140,40],[141,41.5],[142,43],[141,44],[140,42],[139,39],[137,36],[135,34],[133,33],[132,31],[130,31]],
+    [[126,34],[127,36],[128,37],[129,38.5],[130,38],[129,36],[128,35],[127,34],[126,34]],
+  ];
+
+  function pointInPoly(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      if (((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function isLand(lon, lat) {
+    for (const poly of regionPolygons) if (pointInPoly(lon, lat, poly)) return true;
+    return false;
+  }
+
+  function quadBez(t, x0, y0, cx, cy, x1, y1) {
+    const u = 1 - t;
+    return { x: u*u*x0 + 2*u*t*cx + t*t*x1, y: u*u*y0 + 2*u*t*cy + t*t*y1 };
+  }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+
+  function getColors() {
+    return {
+      dotBase: 'rgba(120,140,170,0.75)',
+      dotHover: 'rgba(140,160,190,0.95)',
+      accent: '#5A7A94', accentRgb: '90,122,148',
+      hubColor: '#6D8CA6',
+      intlColor: '#2EA8BA',
+      localColor: 'rgba(100,116,139,0.65)',
+      labelText: '#334155',
+      subLabelText: 'rgba(100,116,139,0.55)',
+      labelBg: 'rgba(255,255,255,0.94)',
+      routeGlow: 'rgba(109,140,166,0.08)',
+      gridLine: 'rgba(109,140,166,0.05)',
+      tooltipBg: 'rgba(255,255,255,0.96)',
+      tooltipBorder: 'rgba(109,140,166,0.18)',
+      tooltipShadow: 'rgba(0,0,0,0.10)',
+      connectorLine: 'rgba(109,140,166,0.35)',
+    };
+  }
+
+  function drawLabel(ctx, dotX, dotY, loc, C, alpha, isHub, isHovered, w, h, blurBuf, dpr) {
+    const { label, sublabel, labelSide, labelOff, labelShiftY, labelShiftX } = loc;
+    const shiftY = labelShiftY || 0, shiftX = labelShiftX || 0;
+    const fontSize = isHub ? (isHovered ? 17 : 16) : (isHovered ? 15 : 14);
+    const subFontSize = isHub ? 10 : 9.5;
+    const family = 'ui-sans-serif, system-ui, sans-serif';
+    const mono = 'ui-monospace, monospace';
+    ctx.font = `${isHub ? '700' : '600'} ${fontSize}px ${family}`;
+    const labelW = ctx.measureText(label).width;
+    ctx.font = `500 ${subFontSize}px ${mono}`;
+    const subW = ctx.measureText(sublabel).width;
+    const textW = Math.max(labelW, subW);
+    const padX = 10, padY = 6;
+    const pillW = textW + padX * 2;
+    const pillH = fontSize + subFontSize + padY * 2 + 2;
+    const gap = labelOff + (isHovered ? 8 : 0);
+    let pillX, pillY, lineStartX, lineStartY, lineEndX, lineEndY;
+    if (labelSide === 'top') {
+      pillX = dotX - pillW/2; pillY = dotY - gap - pillH;
+      lineStartX = dotX; lineStartY = dotY - 7; lineEndX = pillX + pillW/2; lineEndY = pillY + pillH;
+    } else if (labelSide === 'left') {
+      pillX = dotX - gap - pillW; pillY = dotY - pillH/2;
+      lineStartX = dotX - 7; lineStartY = dotY; lineEndX = pillX + pillW; lineEndY = pillY + pillH/2;
+    } else if (labelSide === 'right') {
+      pillX = dotX + gap; pillY = dotY - pillH/2;
+      lineStartX = dotX + 7; lineStartY = dotY; lineEndX = pillX; lineEndY = pillY + pillH/2;
+    } else {
+      pillX = dotX - pillW/2; pillY = dotY + gap;
+      lineStartX = dotX; lineStartY = dotY + 7; lineEndX = pillX + pillW/2; lineEndY = pillY;
+    }
+    pillX = Math.max(4, Math.min(w - pillW - 4, pillX + shiftX));
+    pillY = Math.max(4, Math.min(h - pillH - 4, pillY + shiftY));
+    if (shiftY) { lineStartY += shiftY; lineEndY += shiftY; }
+    if (shiftX) { lineStartX += shiftX; lineEndX += shiftX; }
+    ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.setLineDash([3,3]);
+    ctx.moveTo(lineStartX, lineStartY); ctx.lineTo(lineEndX, lineEndY);
+    ctx.strokeStyle = C.connectorLine; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+    const bCtx = blurBuf.getContext('2d');
+    const expand = 12;
+    const srcX = Math.max(0, pillX - expand), srcY = Math.max(0, pillY - expand);
+    const srcW = Math.min(w - srcX, pillW + expand*2), srcH = Math.min(h - srcY, pillH + expand*2);
+    blurBuf.width = srcW; blurBuf.height = srcH;
+    bCtx.filter = 'blur(10px)';
+    bCtx.drawImage(ctx.canvas, srcX*dpr, srcY*dpr, srcW*dpr, srcH*dpr, 0, 0, srcW, srcH);
+    bCtx.filter = 'none';
+    ctx.save();
+    roundRect(ctx, pillX, pillY, pillW, pillH, 10); ctx.clip();
+    ctx.drawImage(blurBuf, 0, 0, srcW, srcH, srcX, srcY, srcW, srcH);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(pillX, pillY, pillW, pillH);
+    const hlGrad = ctx.createLinearGradient(pillX, pillY, pillX, pillY + pillH);
+    hlGrad.addColorStop(0, 'rgba(255,255,255,0.35)'); hlGrad.addColorStop(0.4, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hlGrad; ctx.fillRect(pillX, pillY, pillW, pillH);
+    ctx.restore();
+    roundRect(ctx, pillX, pillY, pillW, pillH, 10);
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pillX+4, pillY+8); ctx.lineTo(pillX+4, pillY+pillH-8);
+    ctx.strokeStyle = isHub ? C.accent : `rgba(${C.accentRgb},0.55)`;
+    ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
+    const tx = pillX + padX + 5;
+    ctx.font = `${isHub ? '700' : '600'} ${fontSize}px ${family}`;
+    ctx.fillStyle = '#1E293B'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(label, tx, pillY + padY + fontSize);
+    ctx.font = `500 ${subFontSize}px ${mono}`;
+    ctx.fillStyle = 'rgba(71,85,105,0.7)';
+    ctx.fillText(sublabel, tx, pillY + padY + fontSize + 2 + subFontSize);
+    ctx.globalAlpha = 1;
+  }
+
+  function buildLandMask(w, h, step) {
+    const cols = Math.floor(w / step), rows = Math.floor(h / step);
+    const mask = [];
+    for (let r = 0; r < rows; r++) {
+      mask[r] = [];
+      for (let c = 0; c < cols; c++) {
+        const dx = (c+0.5)*step, dy = (r+0.5)*step;
+        mask[r][c] = isLand(xToLon(dx,w), yToLat(dy,h));
+      }
+    }
+    return mask;
+  }
+
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let rafId = 0;
+  const startTime = performance.now();
+  let hoveredId = null;
+  let mask = null, maskW = 0, maskH = 0, maskStep = 0;
+  const blurBuf = document.createElement('canvas');
+  const mouse = { x: -1000, y: -1000 };
+  const C = getColors();
+
+  const resize = () => {
+    const rect = container.getBoundingClientRect();
+    canvas.width  = rect.width  * dpr;
+    canvas.height = rect.height * dpr;
+    canvas.style.width  = `${rect.width}px`;
+    canvas.style.height = `${rect.height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(container);
+
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  canvas.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; hoveredId = null; });
+
+  const draw = () => {
+    const rect = container.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if (w === 0 || h === 0) { rafId = requestAnimationFrame(draw); return; }
+    const now = performance.now();
+    const t = (now - startTime) / 1000;
+    const mx = mouse.x, my = mouse.y;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = C.gridLine; ctx.lineWidth = 0.5;
+    for (let i=1; i<10; i++) { ctx.beginPath(); ctx.moveTo(w/10*i,0); ctx.lineTo(w/10*i,h); ctx.stroke(); }
+    for (let i=1; i<6; i++)  { ctx.beginPath(); ctx.moveTo(0,h/6*i); ctx.lineTo(w,h/6*i); ctx.stroke(); }
+
+    const step = Math.max(4, w/210);
+    const cols = Math.floor(w/step), rows = Math.floor(h/step);
+    const dotR = (step-1)/2, hoverR = step*8;
+    if (maskW !== w || maskH !== h || maskStep !== step) {
+      mask = buildLandMask(w, h, step); maskW = w; maskH = h; maskStep = step;
+    }
+    if (mask) {
+      ctx.fillStyle = C.dotBase;
+      for (let r=0; r<rows; r++) {
+        if (!mask[r]) continue;
+        for (let c=0; c<cols; c++) {
+          if (!mask[r][c]) continue;
+          const dx=(c+0.5)*step, dy=(r+0.5)*step;
+          ctx.beginPath(); ctx.arc(dx,dy,dotR,0,Math.PI*2); ctx.fill();
+        }
+      }
+      const mouseOnCanvas = mx > -500;
+      if (mouseOnCanvas) {
+        const spotR = hoverR;
+        const glow = ctx.createRadialGradient(mx,my,0,mx,my,spotR);
+        glow.addColorStop(0,  `rgba(${C.accentRgb},0.22)`);
+        glow.addColorStop(0.25,`rgba(${C.accentRgb},0.14)`);
+        glow.addColorStop(0.5, `rgba(${C.accentRgb},0.07)`);
+        glow.addColorStop(0.8, `rgba(${C.accentRgb},0.02)`);
+        glow.addColorStop(1,   `rgba(${C.accentRgb},0)`);
+        ctx.fillStyle = glow; ctx.fillRect(mx-spotR, my-spotR, spotR*2, spotR*2);
+        const innerR = spotR*0.6;
+        ctx.fillStyle = C.dotHover;
+        const sC=Math.max(0,Math.floor((mx-innerR)/step)), eC=Math.min(cols-1,Math.ceil((mx+innerR)/step));
+        const sR=Math.max(0,Math.floor((my-innerR)/step)), eR=Math.min(rows-1,Math.ceil((my+innerR)/step));
+        for (let r=sR; r<=eR; r++) {
+          if (!mask[r]) continue;
+          for (let c=sC; c<=eC; c++) {
+            if (!mask[r][c]) continue;
+            const dx=(c+0.5)*step, dy=(r+0.5)*step;
+            const d=Math.hypot(mx-dx,my-dy);
+            if (d < innerR) {
+              const t2=1-d/innerR, ease=t2*t2*(3-2*t2);
+              ctx.globalAlpha=ease*0.7;
+              ctx.beginPath(); ctx.arc(dx,dy,dotR*(1+ease*0.3),0,Math.PI*2); ctx.fill();
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    const hubX=lonToX(HUB.lon,w), hubY=latToY(HUB.lat,h);
+    routes.forEach(route => {
+      const destX=lonToX(route.to.lon,w), destY=latToY(route.to.lat,h);
+      const re=Math.max(0,t-route.delay), dp=Math.min(1,re/2.0);
+      if (dp<=0) return;
+      const midX=(hubX+destX)/2, midY=(hubY+destY)/2;
+      const ddx=destX-hubX, ddy=destY-hubY, dist=Math.hypot(ddx,ddy);
+      const nx=-ddy/dist, ny=ddx/dist;
+      const cx=midX+nx*dist*0.22, cy=midY+ny*dist*0.22-dist*0.06;
+      const S=80, pts=[];
+      for (let i=0;i<=S;i++) pts.push(quadBez(i/S,hubX,hubY,cx,cy,destX,destY));
+      let totalLen=0;
+      for (let i=1;i<=S;i++) totalLen+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+      const visLen=totalLen*easeOutCubic(dp);
+      const drawP=(lw,col)=>{
+        ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+        let acc=0;
+        for (let i=1;i<=S;i++) {
+          acc+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+          if (acc>visLen) {
+            const over=acc-visLen, seg=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+            const f=1-over/seg;
+            ctx.lineTo(pts[i-1].x+(pts[i].x-pts[i-1].x)*f,pts[i-1].y+(pts[i].y-pts[i-1].y)*f);
+            break;
+          }
+          ctx.lineTo(pts[i].x,pts[i].y);
+        }
+        ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+      };
+      drawP(5,C.routeGlow);
+      drawP(1.6, route.to.international ? C.intlColor : C.localColor);
+      if (dp>=1) {
+        const tt=((t-route.delay-2.0)%3.5)/3.5;
+        const tp=quadBez(tt,hubX,hubY,cx,cy,destX,destY);
+        const g=ctx.createRadialGradient(tp.x,tp.y,0,tp.x,tp.y,14);
+        g.addColorStop(0,`rgba(${C.accentRgb},0.25)`); g.addColorStop(1,`rgba(${C.accentRgb},0)`);
+        ctx.beginPath(); ctx.arc(tp.x,tp.y,14,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+        ctx.beginPath(); ctx.arc(tp.x,tp.y,2.5,0,Math.PI*2);
+        ctx.fillStyle=route.to.international ? C.intlColor : C.localColor; ctx.fill();
+      }
+    });
+
+    hoveredId = null;
+    destinations.forEach((dest, idx) => {
+      const dx=lonToX(dest.lon,w), dy=latToY(dest.lat,h);
+      const re=Math.max(0,t-routes[idx].delay);
+      const fadeIn=Math.min(1,Math.max(0,(re-1.2)/0.6));
+      if (fadeIn<=0) return;
+      const dist=Math.hypot(mx-dx,my-dy);
+      const hovered=dist<24;
+      if (hovered) hoveredId=dest.id;
+      const pp=((t*0.8+idx*0.5)%2)/2;
+      ctx.beginPath(); ctx.arc(dx,dy,4+pp*14,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(${C.accentRgb},${(1-pp)*0.35*fadeIn})`;
+      ctx.lineWidth=1; ctx.stroke();
+      const pulse=1+Math.sin(t*2+idx)*0.12;
+      const col=dest.international ? C.intlColor : C.localColor;
+      ctx.beginPath(); ctx.arc(dx,dy,(hovered?5:3.5)*pulse,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.globalAlpha=fadeIn; ctx.fill(); ctx.globalAlpha=1;
+      drawLabel(ctx,dx,dy,dest,C,fadeIn*(hovered?1:0.85),false,hovered,w,h,blurBuf,dpr);
+    });
+
+    {
+      const ha=Math.min(1,t/0.5);
+      for (let ri=0;ri<3;ri++) {
+        const ph=(((t*0.5)+ri*1.0)%3.0)/3.0;
+        ctx.beginPath(); ctx.arc(hubX,hubY,6+ph*28,0,Math.PI*2);
+        ctx.strokeStyle=`rgba(${C.accentRgb},${(1-ph)*(ri===0?0.30:ri===1?0.15:0.08)*ha})`;
+        ctx.lineWidth=ri===0?1.5:1; ctx.stroke();
+      }
+      const g1=ctx.createRadialGradient(hubX,hubY,0,hubX,hubY,22);
+      g1.addColorStop(0,`rgba(${C.accentRgb},${0.30*ha})`); g1.addColorStop(1,`rgba(${C.accentRgb},0)`);
+      ctx.beginPath(); ctx.arc(hubX,hubY,22,0,Math.PI*2); ctx.fillStyle=g1; ctx.fill();
+      ctx.beginPath(); ctx.arc(hubX,hubY,5.5,0,Math.PI*2);
+      ctx.fillStyle=C.hubColor; ctx.globalAlpha=ha; ctx.fill(); ctx.globalAlpha=1;
+      drawLabel(ctx,hubX,hubY,HUB,C,ha,true,false,w,h,blurBuf,dpr);
+    }
+
+    if (hoveredId) {
+      const dest=destinations.find(d=>d.id===hoveredId);
+      if (dest) {
+        const dx=lonToX(dest.lon,w), dy=latToY(dest.lat,h);
+        ctx.font='600 11px ui-sans-serif, system-ui, sans-serif';
+        const lw=ctx.measureText(dest.label).width;
+        ctx.font='400 8px ui-monospace, monospace';
+        const sw=ctx.measureText(dest.sublabel).width;
+        const tw=Math.max(lw,sw)+24, th=42;
+        let tx=dx+20, ty=dy-th/2;
+        if (tx+tw>w-10) tx=dx-tw-20;
+        if (ty<5) ty=5; if (ty+th>h-5) ty=h-th-5;
+        ctx.save(); ctx.shadowColor=C.tooltipShadow; ctx.shadowBlur=16; ctx.shadowOffsetY=4;
+        roundRect(ctx,tx,ty,tw,th,6); ctx.fillStyle=C.tooltipBg; ctx.fill(); ctx.restore();
+        roundRect(ctx,tx,ty,tw,th,6); ctx.strokeStyle=C.tooltipBorder; ctx.lineWidth=1; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tx+4,ty+8); ctx.lineTo(tx+4,ty+th-8);
+        ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.lineCap='round'; ctx.stroke();
+        ctx.font='600 11px ui-sans-serif, system-ui, sans-serif';
+        ctx.fillStyle=C.accent; ctx.textBaseline='top'; ctx.fillText(dest.label,tx+12,ty+8);
+        ctx.font='400 8px ui-monospace, monospace';
+        ctx.fillStyle=C.subLabelText; ctx.fillText(dest.sublabel,tx+12,ty+24);
+      }
+    }
+
+    const sp=((t*0.025)%1.0)*h, sh=50;
+    const sg=ctx.createLinearGradient(0,sp-sh/2,0,sp+sh/2);
+    sg.addColorStop(0,`rgba(${C.accentRgb},0)`); sg.addColorStop(0.5,`rgba(${C.accentRgb},0.025)`); sg.addColorStop(1,`rgba(${C.accentRgb},0)`);
+    ctx.fillStyle=sg; ctx.fillRect(0,sp-sh/2,w,sh);
+
+    const vr=Math.max(w,h)*0.72;
+    const vg=ctx.createRadialGradient(w/2,h/2,vr*0.5,w/2,h/2,vr);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(0.6,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.06)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,w,h);
+
+    rafId = requestAnimationFrame(draw);
+  };
+
+  rafId = requestAnimationFrame(draw);
+})();
+</script>
+
+
+</body></html>
